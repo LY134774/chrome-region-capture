@@ -1,6 +1,21 @@
 const defaultTitle = "框选网页截图";
 const capturePixelRatio = 2;
 const capturing = new Set();
+const shortcutMenuId = "configure-capture-shortcut";
+
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.contextMenus.create({
+    id: shortcutMenuId,
+    title: "设置截图快捷键",
+    contexts: ["action"]
+  });
+});
+
+chrome.contextMenus.onClicked.addListener(info => {
+  if (info.menuItemId === shortcutMenuId) {
+    return chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+  }
+});
 
 async function showStatus(tabId, text, title, color) {
   await Promise.allSettled([

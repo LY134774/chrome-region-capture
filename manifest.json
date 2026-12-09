@@ -3,7 +3,7 @@
   "name": "网页高清框选截图",
   "version": "1.0.0",
   "description": "框选当前网页的一部分，以 2 倍像素保存为 PNG。",
-  "permissions": ["activeTab", "scripting", "debugger", "downloads"],
+  "permissions": ["activeTab", "scripting", "debugger", "downloads", "contextMenus"],
   "background": {
     "service_worker": "background.js"
   },
